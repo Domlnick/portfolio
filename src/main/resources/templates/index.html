@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head th:replace="~{fragments/header :: header}">
+    <title>Portfolio</title>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav th:replace="~{fragments/header :: nav}"></nav>
+
+<!-- Hero Section -->
+<section id="hero" class="hero">
+    <div class="hero-content">
+        <p class="hero-greeting fade-in">안녕하세요, 저는</p>
+        <h1 class="hero-name fade-in">이동규</h1>
+        <p class="hero-desc fade-in">더 나은 시스템을 만들기 위해 끊임없이 움직이는 백엔드 개발자입니다.<br>
+            레거시 전환, 신규 구축, API 설계 — 주어진 영역에 머무르지 않고 필요한 곳으로 뛰어듭니다.</p>
+        <div class="hero-buttons fade-in">
+            <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+            <a href="#contact" class="btn btn-outline">연락하기</a>
+        </div>
+    </div>
+    <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section about">
+    <div class="container">
+        <h2 class="section-title fade-in">About Me</h2>
+        <div class="about-content fade-in">
+            <div class="about-text">
+                <p>개발을 시작한 이후로 '어제보다 나은 오늘'을 목표로 꾸준히 노력해왔습니다.</p>
+                <p>3년간 근로복지공단 프로젝트에 참여하며
+                   산재보험 시스템 구축, 레거시 시스템 전환, 외부 API 연동, RPA 도입 등
+                   다양한 업무를 경험했습니다.
+                   '내 영역이 아니라서'라고 선을 긋기보다는
+                   필요한 곳이면 어디든 먼저 손을 들었고,
+                   그 과정에서 백엔드뿐 아니라 화면 개발과 DB 최적화까지
+                   폭넓은 경험을 쌓을 수 있었습니다.</p>
+                <p>아직 갈 길이 멀지만, 매일 조금씩 성장하는 개발자가 되기 위해
+                   오늘도 한 줄의 코드에 최선을 다하고 있습니다.</p>
+            </div>
+            <div class="about-info">
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Seoul, South Korea</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>dorameldk@gmail.com</span>
+                </div>
+                <div class="info-item">
+                    <i class="fab fa-github"></i>
+                    <span>github.com/Domlnick</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="section skills">
+    <div class="container">
+        <h2 class="section-title fade-in">Skills</h2>
+        <div class="skills-grid fade-in">
+            <div th:each="skill : ${skills}" class="skill-card">
+                <div class="skill-icon">
+                    <i th:class="${skill.iconClass}"></i>
+                </div>
+                <h3 class="skill-name" th:text="${skill.name}">Skill</h3>
+                <span class="skill-category" th:text="${skill.category}">Category</span>
+                <div class="skill-bar">
+                    <div class="skill-progress" th:data-progress="${skill.proficiency}"></div>
+                </div>
+                <span class="skill-percent" th:text="${skill.proficiency} + '%'">0%</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="section projects">
+    <div class="container">
+        <h2 class="section-title fade-in">Projects</h2>
+        <div class="projects-grid">
+            <div th:each="project, iter : ${projects}" class="project-card fade-in"
+                 th:data-index="${iter.index}" onclick="openProjectDetail(this)">
+                <div class="project-image">
+                    <div class="project-placeholder">
+                        <i class="fas fa-code"></i>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title" th:text="${project.title}">Project</h3>
+                    <p class="project-desc" th:text="${project.description}">Description</p>
+                    <div class="project-tech">
+                        <span th:each="tech : ${#strings.arraySplit(project.techStack, ',')}"
+                              class="tech-tag" th:text="${#strings.trim(tech)}">Tech</span>
+                    </div>
+                    <span class="project-detail-hint"><i class="fas fa-arrow-right"></i> 상세보기</span>
+                </div>
+                <!-- Hidden detail data -->
+                <div class="project-detail-data" style="display:none"
+                     th:data-title="${project.title}"
+                     th:data-description="${project.description}"
+                     th:data-techstack="${project.techStack}"
+                     th:data-period="${project.period}"
+                     th:data-role="${project.role}"
+                     th:data-tasks="${project.tasks}"
+                     th:data-achievements="${project.achievements}"
+                     th:data-improvements="${project.improvements}">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" class="section experience">
+    <div class="container">
+        <h2 class="section-title fade-in">Experience &amp; Education</h2>
+        <div class="timeline">
+            <div th:each="exp : ${experiences}" class="timeline-item fade-in">
+                <div class="timeline-marker">
+                    <i th:if="${exp.type == 'work'}" class="fas fa-briefcase"></i>
+                    <i th:if="${exp.type == 'education'}" class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h3 th:text="${exp.company}">Company</h3>
+                        <span class="timeline-date"
+                              th:text="${exp.startDate} + ' - ' + ${exp.endDate}">Date</span>
+                    </div>
+                    <h4 class="timeline-position" th:text="${exp.position}">Position</h4>
+                    <p th:text="${exp.description}">Description</p>
+                    <span class="timeline-badge"
+                          th:classappend="${exp.type == 'work'} ? 'badge-work' : 'badge-edu'"
+                          th:text="${exp.type == 'work'} ? '경력' : '학력'">Type</span>
+                    <button th:if="${exp.type == 'work'}" class="timeline-project-btn"
+                            th:onclick="|goToProject(${exp.sortOrder})|">
+                        <i class="fas fa-folder-open"></i> 프로젝트 상세보기
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section contact">
+    <div class="container">
+        <h2 class="section-title fade-in">Contact</h2>
+        <div class="contact-content fade-in">
+            <p class="contact-desc">프로젝트에 대해 이야기하고 싶으시다면 편하게 연락주세요!</p>
+            <div class="contact-cards">
+                <a href="mailto:dorameldk@gmail.com" class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>dorameldk@gmail.com</p>
+                </a>
+                <a href="https://github.com/Domlnick" target="_blank" rel="noopener" class="contact-card">
+                    <i class="fab fa-github"></i>
+                    <h3>GitHub</h3>
+                    <p>github.com/Domlnick</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Project Detail Slide Panel -->
+<div class="slide-overlay" id="slideOverlay" onclick="closeProjectDetail()"></div>
+<aside class="slide-panel" id="slidePanel">
+    <button class="slide-close" onclick="closeProjectDetail()" aria-label="Close">
+        <i class="fas fa-times"></i>
+    </button>
+    <div class="slide-content">
+        <h2 class="slide-title" id="slideTitle"></h2>
+        <p class="slide-desc" id="slideDesc"></p>
+        <div class="slide-meta">
+            <div class="slide-meta-item">
+                <i class="fas fa-calendar-alt"></i>
+                <div>
+                    <span class="slide-meta-label">기간</span>
+                    <span class="slide-meta-value" id="slidePeriod"></span>
+                </div>
+            </div>
+            <div class="slide-meta-item">
+                <i class="fas fa-user-tie"></i>
+                <div>
+                    <span class="slide-meta-label">역할</span>
+                    <span class="slide-meta-value" id="slideRole"></span>
+                </div>
+            </div>
+        </div>
+        <div class="slide-tech" id="slideTech"></div>
+        <div class="slide-section">
+            <h3><i class="fas fa-tasks"></i> 주요 업무</h3>
+            <ul id="slideTasks"></ul>
+        </div>
+        <div class="slide-section">
+            <h3><i class="fas fa-trophy"></i> 주요 성과</h3>
+            <ul id="slideAchievements"></ul>
+        </div>
+        <div class="slide-section">
+            <h3><i class="fas fa-lightbulb"></i> 개선 사항</h3>
+            <p id="slideImprovements"></p>
+        </div>
+    </div>
+</aside>
+
+<!-- Mobile Preview Mode -->
+<div class="mobile-preview-bg" id="mobilePreviewBg">
+    <button class="mobile-preview-close" onclick="closeMobilePreview()" aria-label="Close preview">
+        <i class="fas fa-times"></i>
+    </button>
+    <div class="mobile-preview-device" id="mobileDevice">
+        <div class="mobile-preview-notch"></div>
+        <iframe class="mobile-preview-frame" id="mobileFrame" src=""></iframe>
+    </div>
+    <div class="mobile-preview-device-switcher">
+        <button class="device-btn active" onclick="switchDevice(390, 844, this)">
+            <i class="fas fa-mobile-alt"></i> iPhone 14
+        </button>
+        <button class="device-btn" onclick="switchDevice(360, 780, this)">
+            <i class="fas fa-mobile-alt"></i> Galaxy S
+        </button>
+        <button class="device-btn" onclick="switchDevice(414, 896, this)">
+            <i class="fas fa-mobile-alt"></i> iPhone Max
+        </button>
+        <button class="device-btn" onclick="switchDevice(768, 1024, this)">
+            <i class="fas fa-tablet-alt"></i> Tablet
+        </button>
+    </div>
+</div>
+
+<!-- Scroll to Top Button (Mobile) -->
+<button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+    TOP
+</button>
+
+<!-- Mobile Restore Button (shown in forced desktop mode) -->
+<button class="mobile-restore-btn" id="mobileRestoreBtn" onclick="switchToMobile()" style="display:none">
+    <i class="fas fa-mobile-alt"></i> 모바일
+</button>
+
+<!-- Footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/js/main.js}"></script>
+
+</body>
+</html>

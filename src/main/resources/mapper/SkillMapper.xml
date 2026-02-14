@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.portfolio.mapper.SkillMapper">
+
+    <resultMap id="skillResultMap" type="com.portfolio.model.Skill">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="category" column="category"/>
+        <result property="proficiency" column="proficiency"/>
+        <result property="iconClass" column="icon_class"/>
+        <result property="sortOrder" column="sort_order"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="skillResultMap">
+        SELECT id, name, category, proficiency, icon_class, sort_order
+        FROM skills
+        ORDER BY sort_order ASC
+    </select>
+
+    <select id="findByCategory" parameterType="string" resultMap="skillResultMap">
+        SELECT id, name, category, proficiency, icon_class, sort_order
+        FROM skills
+        WHERE category = #{category}
+        ORDER BY sort_order ASC
+    </select>
+
+</mapper>

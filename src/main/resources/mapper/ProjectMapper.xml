@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.portfolio.mapper.ProjectMapper">
+
+    <resultMap id="projectResultMap" type="com.portfolio.model.Project">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="description" column="description"/>
+        <result property="techStack" column="tech_stack"/>
+        <result property="imageUrl" column="image_url"/>
+        <result property="githubUrl" column="github_url"/>
+        <result property="demoUrl" column="demo_url"/>
+        <result property="sortOrder" column="sort_order"/>
+        <result property="period" column="period"/>
+        <result property="role" column="role"/>
+        <result property="tasks" column="tasks"/>
+        <result property="achievements" column="achievements"/>
+        <result property="improvements" column="improvements"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="projectResultMap">
+        SELECT id, title, description, tech_stack, image_url, github_url, demo_url, sort_order,
+               period, role, tasks, achievements, improvements
+        FROM projects
+        ORDER BY sort_order ASC
+    </select>
+
+    <select id="findById" parameterType="long" resultMap="projectResultMap">
+        SELECT id, title, description, tech_stack, image_url, github_url, demo_url, sort_order,
+               period, role, tasks, achievements, improvements
+        FROM projects
+        WHERE id = #{id}
+    </select>
+
+</mapper>
