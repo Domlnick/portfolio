@@ -55,3 +55,10 @@ make_md_file.txt
 
 ### Private - Word temp files ###
 ~$*
+
+### Private - Portfolio PDF generation ###
+PORTFOLIO_*.pdf
+PORTFOLIO.pdf
+generate_*.py
+capture/
+fonts/
